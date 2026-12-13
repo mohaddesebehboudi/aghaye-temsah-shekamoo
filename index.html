@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#8fe0e5"><title>آقای تمساح شکمو 🐊</title>
+<style>
+:root{--ink:#17464d;--mint:#e8fff4;--sea:#8fe0e5;--deep:#36aebd;--coral:#ff9b83;--yellow:#ffe18a}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--ink);font-family:Tahoma,"Arial",sans-serif;background:radial-gradient(ellipse at 15% 15%,#fff9 0 2%,transparent 2.5%),linear-gradient(180deg,#d9fbf5,#8fe0e5 70%,#55bdce);background-size:120px 110px,auto}
+main{width:min(1120px,96%);margin:auto;padding:16px 0 84px}header{text-align:center;margin:0 0 12px}h1{font-size:clamp(1.7rem,4vw,2.7rem);margin:4px;color:#126b70;text-shadow:0 2px #fff}header p{margin:0;font-weight:700}
+.arena{direction:ltr;display:grid;grid-template-columns:1fr minmax(230px,.9fr) 1fr;gap:14px;align-items:center}
+.side{direction:rtl;background:#fffff0eF;border:3px solid white;border-radius:26px;padding:14px 10px;min-height:230px;text-align:center;box-shadow:0 8px 0 #278a9630}
+.side h2{margin:0 0 8px;font-size:1.15rem}.count{display:inline-block;background:#d9f7ed;border-radius:20px;padding:4px 14px;font-weight:800;margin-bottom:10px}
+.fish-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(45px,1fr));gap:7px;justify-items:center;max-height:300px;overflow:auto;padding:3px}.fish{width:min(100%,65px);filter:drop-shadow(0 3px 1px #275d5533)}
+.croc-wrap{direction:rtl;text-align:center}.croc-button{border:0;background:transparent;padding:0;width:100%;cursor:pointer}.croc-svg{width:100%;max-width:390px;display:block;margin:auto;overflow:visible}.croc-button:focus-visible{outline:3px dashed #176b70;border-radius:30px}
+#jaw{transform-box:view-box;transform-origin:250px 112px;transition:transform .48s cubic-bezier(.2,.8,.2,1)}.croc-svg.open-right #jaw{transform:rotate(28deg)}.croc-svg.open-left #jaw{transform:rotate(-28deg)}.croc-svg.equal #jaw{transform:translateY(17px) rotate(0)}
+#upperTeeth{transition:opacity .2s}.hint{font-size:.9rem;font-weight:800;margin:3px}.result{min-height:34px;font-weight:900;font-size:1.05rem;color:#126b70;margin-top:8px}
+.teacher{direction:rtl;margin-top:20px;background:#fffdf0;border:3px solid white;border-radius:26px;padding:15px;box-shadow:0 8px 0 #278a9630;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field label{display:block;font-weight:900;margin-bottom:7px}input{width:100%;font:inherit;font-size:1.2rem;padding:11px;border:2px solid #a6d9d4;border-radius:14px;background:white;color:var(--ink)}
+.actions{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:9px}button.action{font:inherit;font-weight:900;border:0;border-radius:14px;padding:12px 16px;cursor:pointer}.primary{background:#168d99;color:white}.secondary{background:#d9f4e4;color:#205d48}.danger{background:#ffe0dc;color:#923f38}
+.message{grid-column:1/-1;min-height:24px;font-weight:800;color:#9b4b42}
+footer{position:fixed;bottom:0;left:0;right:0;text-align:center;padding:9px;background:#fffef0ed;border-top:2px solid white;font-weight:900;z-index:5}
+@media(max-width:680px){main{padding-top:10px}.arena{grid-template-columns:1fr 1fr;gap:8px}.croc-wrap{grid-column:1/-1;grid-row:1}.croc-svg{max-width:320px}.side{min-height:160px;padding:10px 5px}.side h2{font-size:1rem}.fish-grid{grid-template-columns:repeat(auto-fit,minmax(36px,1fr));max-height:200px}.teacher{margin-top:12px;padding:12px}.actions .action{flex:1 1 44%;font-size:.9rem;padding:10px 7px}}
+@media(max-width:380px){.teacher{grid-template-columns:1fr}.actions{grid-column:1}.field label{font-size:.95rem}}
+</style></head>
+<body><main>
+<header><h1>آقای تمساح شکمو 🐊</h1><p>ماهی‌ها را بشمار و ببین تمساح کدام طرف را انتخاب می‌کند!</p></header>
+<section class="arena" aria-label="مقایسه ماهی‌ها">
+<div class="side"><h2>🐠 سمت چپ</h2><div class="count" id="lc">۰ ماهی</div><div class="fish-grid" id="lf"></div></div>
+<div class="croc-wrap">
+<button class="croc-button" id="crocBtn" aria-label="باز کردن دهان تمساح"><svg id="croc" class="croc-svg" viewBox="0 0 360 220" role="img" aria-label="یک تمساح کارتونی با فک متحرک">
+<g id="crocBody" stroke="#173d2c" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+<path fill="#79d34c" d="M25 132Q8 102 29 65Q52 25 112 43Q140 7 181 34Q205 48 202 86L311 91Q345 94 344 126L337 170Q330 190 302 188H67Q32 184 25 158Z"/>
+<path fill="#8be05b" d="M170 82Q207 48 292 57Q333 60 344 94L344 126H172Z"/>
+<path fill="#fff" d="M190 125l22 0-11 20zM231 125h22l-11 20zM272 125h22l-11 20z"/>
+<circle fill="#fff" cx="105" cy="82" r="31"/><circle fill="#fff" cx="164" cy="66" r="29"/>
+<circle fill="#17231c" stroke="none" cx="115" cy="84" r="11"/><circle fill="#17231c" stroke="none" cx="173" cy="67" r="11"/>
+<circle fill="#fff" stroke="none" cx="118" cy="80" r="4"/><circle fill="#fff" stroke="none" cx="176" cy="63" r="4"/>
+<path fill="#f28da2" stroke="none" d="M49 139q18-17 35 0-17 17-35 0M174 116q16-14 30 0-14 15-30 0"/>
+<path fill="#69bd3d" d="M286 61q0-34 25-32 25 0 30 30l-20 13z"/>
+</g>
+<g id="jaw" stroke="#173d2c" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+<path fill="#70c943" d="M166 125Q221 130 344 126L337 171Q331 190 302 188H177Q160 184 166 165Z"/>
+<path fill="#fff" d="M195 130h21l-10 20zM237 130h21l-10 20zM279 130h21l-10 20zM317 130h18l-9 19z"/>
+</g></svg></button>
+<div class="hint">برای مقایسه، روی تمساح کلیک کن.</div><div class="result" id="result"></div>
+</div>
+<div class="side"><h2>🐟 سمت راست</h2><div class="count" id="rc">۰ ماهی</div><div class="fish-grid" id="rf"></div></div>
+</section>
+<section class="teacher" aria-label="کنترل‌های معلم">
+<div class="field"><label for="rightInput">تعداد ماهی‌های سمت راست</label><input id="rightInput" type="number" min="0" step="1" inputmode="numeric" placeholder="مثلاً ۸"></div>
+<div class="field"><label for="leftInput">تعداد ماهی‌های سمت چپ</label><input id="leftInput" type="number" min="0" step="1" inputmode="numeric" placeholder="مثلاً ۵"></div>
+<div class="actions"><button class="action primary" id="show">نمایش ماهی‌ها</button><button class="action secondary" id="open">باز کردن دهان تمساح</button><button class="action secondary" id="close">بستن دهان تمساح</button><button class="action danger" id="reset">پاک کردن و شروع مجدد</button></div>
+<div class="message" id="msg" role="status" aria-live="polite"></div></section>
+</main><footer>🎨 طراح: محدثه بهبودی</footer>
+<script>
+const $=id=>document.getElementById(id);let shown=false;const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[+d]);
+function values(){let r=$('rightInput').value.trim(),l=$('leftInput').value.trim();if(!r||!l){$('msg').textContent='لطفاً تعداد هر دو طرف را وارد کن.';return null}let R=Number(r),L=Number(l);if(!Number.isSafeInteger(R)||!Number.isSafeInteger(L)||R<0||L<0){$('msg').textContent='فقط عدد صحیحِ صفر یا بزرگ‌تر وارد کن.';return null}if(R+L>500){$('msg').textContent='برای نمایش روان، مجموع ماهی‌ها حداکثر ۵۰۰ تا باشد.';return null}return{R,L}}
+function fish(i,s){let colors=['#ff9b73','#f4c84e','#60c8c0','#ee8eae','#8e9be8','#a6c85a'],c=colors[(i+(s==='r'?2:0))%colors.length];return '<svg class="fish" viewBox="0 0 90 55" aria-hidden="true"><path d="M15 27Q34 3 62 17Q76 23 73 28Q70 38 62 38Q34 52 15 27Z" fill="'+c+'" stroke="#24545a" stroke-width="2.5"/><path d="M17 27L2 12 3 42Z" fill="'+c+'" stroke="#24545a" stroke-width="2.5"/><circle cx="60" cy="24" r="3.5" fill="#173b42"/><circle cx="61" cy="23" r="1" fill="white"/></svg>'}
+function draw(el,n,s){let f=document.createDocumentFragment();for(let i=0;i<n;i++){let d=document.createElement('span');d.innerHTML=fish(i,s);f.append(d.firstElementChild)}el.replaceChildren(f)}
+function jaw(state){$('croc').className='croc-svg'+(state?' '+state:'')}
+function compare(){let v=values();if(!v)return;if(!shown){$('msg').textContent='اول روی «نمایش ماهی‌ها» بزن.';return}if(v.R>v.L){jaw('open-right');$('result').textContent=fa(v.R)+' > '+fa(v.L)+'  ؛ سمت راست بیشتر است.'}else if(v.L>v.R){jaw('open-left');$('result').textContent=fa(v.L)+' > '+fa(v.R)+'  ؛ سمت چپ بیشتر است.'}else{jaw('equal');$('result').textContent=fa(v.L)+' = '+fa(v.R)+'  ؛ دو طرف برابرند.'}$('msg').textContent='مقایسه انجام شد.'}
+function render(){let v=values();if(!v)return;draw($('lf'),v.L,'l');draw($('rf'),v.R,'r');$('lc').textContent=fa(v.L)+' ماهی';$('rc').textContent=fa(v.R)+' ماهی';shown=true;jaw('');$('result').textContent='';$('msg').textContent='ماهی‌ها نمایش داده شدند؛ حالا مقایسه کن.'}
+$('show').onclick=render;$('open').onclick=compare;$('crocBtn').onclick=compare;$('close').onclick=()=>{jaw('');$('result').textContent='';$('msg').textContent='دهان تمساح بسته شد.'};$('reset').onclick=()=>{$('rightInput').value='';$('leftInput').value='';$('lf').replaceChildren();$('rf').replaceChildren();$('lc').textContent='۰ ماهی';$('rc').textContent='۰ ماهی';shown=false;jaw('');$('result').textContent='';$('msg').textContent='همه‌چیز پاک شد.'};['rightInput','leftInput'].forEach(id=>$(id).addEventListener('input',()=>{shown=false;jaw('');$('result').textContent='';$('msg').textContent='تعدادها تغییر کردند؛ دوباره ماهی‌ها را نمایش بده.'}));
+</script></body></html>
